@@ -1,4 +1,4 @@
-import { expenseFormSchema } from './schemas'
+import { expenseFormSchema, groupFormSchema } from './schemas'
 
 function byAmountExpense(amount: string, shares: string[]) {
   return {
@@ -58,5 +58,50 @@ describe('expenseFormSchema, split by amount', () => {
       'noZeroShares',
       'amountSum',
     ])
+  })
+})
+describe('groupFormSchema monthly budget', () => {
+  const validGroup = {
+    name: 'Test Group',
+    information: '',
+    currency: '$',
+    currencyCode: 'USD',
+    participants: [{ name: 'Hamza' }],
+  }
+
+  it('accepts a positive monthly budget', () => {
+    expect(
+      groupFormSchema.safeParse({
+        ...validGroup,
+        monthlyBudget: 50000,
+      }).success,
+    ).toBe(true)
+  })
+
+  it('accepts a null monthly budget', () => {
+    expect(
+      groupFormSchema.safeParse({
+        ...validGroup,
+        monthlyBudget: null,
+      }).success,
+    ).toBe(true)
+  })
+
+  it('rejects a negative monthly budget', () => {
+    expect(
+      groupFormSchema.safeParse({
+        ...validGroup,
+        monthlyBudget: -100,
+      }).success,
+    ).toBe(false)
+  })
+
+  it('rejects a decimal monthly budget', () => {
+    expect(
+      groupFormSchema.safeParse({
+        ...validGroup,
+        monthlyBudget: 100.5,
+      }).success,
+    ).toBe(false)
   })
 })
