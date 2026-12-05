@@ -2,6 +2,7 @@
 
 import { useCurrentGroup } from '@/app/groups/[groupId]/current-group-context'
 import { CategoryBreakdown } from '@/app/groups/[groupId]/stats/category-breakdown'
+import { MonthlyBudget } from '@/app/groups/[groupId]/stats/monthly-budget'
 import { MonthlySpending } from '@/app/groups/[groupId]/stats/monthly-spending'
 import { ParticipantSpendingStats } from '@/app/groups/[groupId]/stats/participant-spending'
 import { RecurringSpendingStats } from '@/app/groups/[groupId]/stats/recurring-spending'
@@ -56,6 +57,11 @@ export function TotalsPageClient() {
         onCustomRangeChange={setCustomRange}
       />
       <SummaryStats summary={data?.summary} currency={currency} />
+      <MonthlyBudget
+        monthlyBudget={data?.monthlyBudget}
+        currentMonthSpending={data?.currentMonthSpending}
+        currency={currency}
+      />
       <Card className="mb-4">
         <CardHeader>
           <CardTitle>{t('Totals.title')}</CardTitle>

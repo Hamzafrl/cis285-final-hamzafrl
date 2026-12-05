@@ -448,6 +448,39 @@ This is unrelated to the group activity log (the _Activity_ tab), which is store
 Providers live in `src/lib/analytics/providers/`. Copy `console.tsx`, then register the new one in three places: `provider-ids.ts`, `registry.ts`, and `config.ts` (to map its environment variables to options). The last two are type-checked against the first, so `npm run check-types` tells you exactly what is missing.
 
 A provider supplies a transport — where events go — and optionally a `Script` component if it needs to load an SDK.
+## CIS 285 Final Project – Feature F3: Monthly Budget
+
+### Feature Overview
+
+The Monthly Budget feature allows users to set an optional monthly spending limit for a group and monitor their spending through the Stats page.
+
+### Functionality
+
+- Set a monthly budget when creating a group.
+- Update or remove the budget through group settings.
+- Display current-month spending and remaining budget.
+- Calculate the percentage of the budget used.
+- Display a visual progress bar.
+- Show a green status when spending is within the budget.
+- Show a red warning when spending exceeds the budget.
+- Exclude previous-month expenses and reimbursements from monthly spending.
+
+### Implementation
+
+- Updated the Prisma database schema and added a migration.
+- Updated the group form, validation schema, and API.
+- Added a Monthly Budget component to the Stats page.
+- Added automated tests for budget validation, calculations, and expense filtering.
+
+### Testing Results
+
+- 44 test suites passed.
+- 534 automated tests passed.
+- TypeScript validation passed.
+- Prettier formatting passed.
+- Linting completed with 0 errors and 21 existing warnings.
+- Production build completed successfully.
+- Manual testing verified budget creation, updating, removal, spending calculations, and over-budget warnings.
 
 ## License
 

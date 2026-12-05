@@ -1,3 +1,4 @@
+import { getRangeForPeriod } from '@/app/groups/[groupId]/stats/stats-range'
 import {
   getActiveRecurringExpenses,
   getGroup,
@@ -47,8 +48,17 @@ export const getStatsOverviewProcedure = baseProcedure
 
     const expenses = filterExpensesByDateRange(allExpenses, from, to)
     const participants = group?.participants ?? []
+    const currentMonth = getRangeForPeriod('thisMonth')
+    const currentMonthExpenses = filterExpensesByDateRange(
+      allExpenses,
+      currentMonth.from,
+      currentMonth.to,
+    )
+    const currentMonthSpending = getTotalGroupSpending(currentMonthExpenses)
 
     return {
+      monthlyBudget: group?.monthlyBudget ?? null,
+      currentMonthSpending,
       totalGroupSpendings: getTotalGroupSpending(expenses),
       totalParticipantSpendings:
         participantId !== undefined
