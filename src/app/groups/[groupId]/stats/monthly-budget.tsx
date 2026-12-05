@@ -10,7 +10,7 @@ import {
 import { Currency } from '@/lib/currency'
 import { calculateMonthlyBudget } from '@/lib/monthly-budget'
 import { formatCurrency } from '@/lib/utils'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 type Props = {
   monthlyBudget?: number | null
@@ -24,6 +24,7 @@ export function MonthlyBudget({
   currency,
 }: Props) {
   const locale = useLocale()
+  const t = useTranslations('Stats.MonthlyBudget')
 
   if (
     monthlyBudget == null ||
@@ -41,30 +42,28 @@ export function MonthlyBudget({
   return (
     <Card className="mb-4">
       <CardHeader>
-        <CardTitle>Monthly Budget</CardTitle>
-        <CardDescription>
-          Track your group&apos;s spending for the current month.
-        </CardDescription>
+        <CardTitle>{t('title')}</CardTitle>
+        <CardDescription>{t('description')}</CardDescription>
       </CardHeader>
 
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <p className="text-sm text-muted-foreground">Monthly budget</p>
+            <p className="text-sm text-muted-foreground">{t('budget')}</p>
             <p className="text-xl font-semibold">
               {formatCurrency(currency, monthlyBudget, locale)}
             </p>
           </div>
 
           <div>
-            <p className="text-sm text-muted-foreground">Current spending</p>
+            <p className="text-sm text-muted-foreground">{t('spending')}</p>
             <p className="text-xl font-semibold">
               {formatCurrency(currency, currentMonthSpending, locale)}
             </p>
           </div>
 
           <div>
-            <p className="text-sm text-muted-foreground">Remaining budget</p>
+            <p className="text-sm text-muted-foreground">{t('remaining')}</p>
             <p
               className={`text-xl font-semibold ${
                 overBudget ? 'text-red-500' : 'text-green-500'
@@ -75,9 +74,11 @@ export function MonthlyBudget({
           </div>
 
           <div>
-            <p className="text-sm text-muted-foreground">Budget used</p>
+            <p className="text-sm text-muted-foreground">{t('used')}</p>
             <p className="text-xl font-semibold">
-              {monthlyBudget === 0 ? 'N/A' : `${percentage.toFixed(1)}%`}
+              {monthlyBudget === 0
+                ? t('notAvailable')
+                : `${percentage.toFixed(1)}%`}
             </p>
           </div>
         </div>
@@ -98,9 +99,7 @@ export function MonthlyBudget({
             overBudget ? 'text-red-500' : 'text-green-500'
           }`}
         >
-          {overBudget
-            ? 'Warning: Monthly budget exceeded!'
-            : 'Within monthly budget'}
+          {overBudget ? t('exceeded') : t('within')}
         </p>
       </CardContent>
     </Card>

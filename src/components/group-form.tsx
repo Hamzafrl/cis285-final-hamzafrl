@@ -237,14 +237,14 @@ export function GroupForm({
               name="monthlyBudget"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Monthly Budget</FormLabel>
+                  <FormLabel>{t('monthlyBudget')}</FormLabel>
                   <FormControl>
                     <Input
                       type="number"
                       min="0"
                       step="0.01"
                       className="text-base"
-                      placeholder="Enter monthly budget"
+                      placeholder={t('monthlyBudgetPlaceholder')}
                       value={
                         field.value === null || field.value === undefined
                           ? ''

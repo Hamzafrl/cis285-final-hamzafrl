@@ -1,4 +1,49 @@
-# CIS 285 Final Project Starter (Spliit)
+# CIS 285 Final Project
+
+**Student:** Hamza Frljuckic
+
+**Feature:** F3 – Monthly Budget
+
+**University:** University of Michigan–Dearborn
+
+## Feature Overview
+
+The Monthly Budget feature allows groups to set an optional monthly spending limit, track current-month expenses, view their remaining budget, and receive a visual warning when spending exceeds the budget.
+
+## How to Try the Feature
+
+1. Create a GitHub Codespace on the `main` branch.
+2. Wait for the environment setup to finish.
+3. Open port 3000.
+4. Navigate to `/groups/final-demo`.
+5. Select the Stats tab to view the monthly budget.
+6. Select Settings to change or remove the budget.
+
+The demo group automatically starts with a $500 monthly budget and $600 in expenses, demonstrating the over-budget warning.
+
+To seed the demo manually, run `npm run seed:demo`.
+
+## Testing
+
+- 44 test suites passed.
+- 534 automated tests passed.
+- TypeScript and formatting checks passed.
+- Monthly budget calculations and warnings were manually verified.
+
+## Project Documentation
+
+- [Feature Plan](docs/final/feature-plan.md)
+- [Architecture Diagram](design/final/architecture.puml)
+- [Data Model Diagram](design/final/data-model.puml)
+- [Sequence Diagram](design/final/sequence.puml)
+- [AI Usage Log](AI_LOG.md)
+- [Pull Request #1](https://github.com/Hamzafrl/cis285-final-hamzafrl/pull/1)
+
+## Credits
+
+This project extends the original [Spliit](https://github.com/spliit-app/spliit) application by Sebastien Castiel and contributors, distributed under the MIT License.
+
+---# CIS 285 Final Project Starter (Spliit)
 
 This repository is the **starter template** for the CIS 285 Software Engineering Tools final project at the University of Michigan–Dearborn. It contains [Spliit](https://github.com/spliit-app/spliit) (MIT License, by Sebastien Castiel and contributors), copied from upstream commit [`f293974`](https://github.com/spliit-app/spliit/commit/f293974bb3f0da063c1ced76a4abeb48eddee1e3) (Nov 12, 2026), plus a dev container set up for GitHub Codespaces.
 
