@@ -1,0 +1,42 @@
+@startuml MonthlyBudgetSequence
+title F3 - Monthly Budget Tracking
+
+actor User
+participant "Stats Page" as Stats
+participant "tRPC Stats API" as API
+participant "Group and Expense API" as Service
+participant "Prisma ORM" as Prisma
+database "PostgreSQL" as DB
+participant "Monthly Budget Component" as Budget
+
+User -> Stats: Open Stats page
+Stats -> API: Request group statistics
+API -> Service: Retrieve group and expenses
+Service -> Prisma: Query group and expenses
+Prisma -> DB: Execute queries
+DB --> Prisma: Group and expense records
+Prisma --> Service: Return records
+Service --> API: Return group and expenses
+
+API -> API: Filter current-month expenses
+API -> API: Exclude reimbursements
+API -> API: Calculate current monthly spending
+API --> Stats: Return budget and spending
+
+Stats -> Budget: Pass budget and spending
+
+alt Monthly budget is configured
+    Budget -> Budget: Calculate remaining budget
+    Budget -> Budget: Calculate percentage used
+
+    alt Spending exceeds budget
+        Budget --> User: Red progress bar and warning
+    else Spending is within budget
+        Budget --> User: Green progress bar and remaining budget
+    end
+
+else No monthly budget configured
+    Budget -> Budget: Hide budget card
+end
+
+@enduml

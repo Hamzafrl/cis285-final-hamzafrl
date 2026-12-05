@@ -111,6 +111,8 @@
     }
   },
   "GroupForm": {
+    "monthlyBudget": "Monthly Budget",
+    "monthlyBudgetPlaceholder": "Enter monthly budget",
     "title": "Group information",
     "NameField": {
       "label": "Group name",
@@ -358,6 +360,17 @@
     }
   },
   "Stats": {
+    "MonthlyBudget": {
+      "title": "Monthly Budget",
+      "description": "Track your group's spending for the current month.",
+      "budget": "Monthly budget",
+      "spending": "Current spending",
+      "remaining": "Remaining budget",
+      "used": "Budget used",
+      "notAvailable": "N/A",
+      "exceeded": "Warning: Monthly budget exceeded!",
+      "within": "Within monthly budget"
+    },
     "title": "Stats",
     "range": {
       "label": "Period",

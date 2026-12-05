@@ -79,6 +79,7 @@ export function GroupForm({
           information: group.information ?? '',
           currency: group.currency ?? '',
           currencyCode: group.currencyCode ?? '',
+          monthlyBudget: group.monthlyBudget ?? null,
           participants: group.participants,
         }
       : {
@@ -86,6 +87,7 @@ export function GroupForm({
           information: '',
           currency: '',
           currencyCode: defaultCurrencyCode, // TODO: derive from the locale when not configured
+          monthlyBudget: null,
           participants: [
             { name: t('Participants.John') },
             { name: t('Participants.Jane') },
@@ -230,7 +232,39 @@ export function GroupForm({
                 </FormItem>
               )}
             />
-
+            <FormField
+              control={form.control}
+              name="monthlyBudget"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('monthlyBudget')}</FormLabel>
+                  <FormControl>
+                    <Input
+                      type="number"
+                      min="0"
+                      step="0.01"
+                      className="text-base"
+                      placeholder={t('monthlyBudgetPlaceholder')}
+                      value={
+                        field.value === null || field.value === undefined
+                          ? ''
+                          : (field.value / 100).toFixed(2)
+                      }
+                      onChange={(event) => {
+                        const value = event.target.value
+                        field.onChange(
+                          value === '' ? null : Math.round(Number(value) * 100),
+                        )
+                      }}
+                    />
+                  </FormControl>
+                  <FormDescription>
+                    Set an optional spending limit for this group each month.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <div className="col-span-2">
               <FormField
                 control={form.control}

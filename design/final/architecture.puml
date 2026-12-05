@@ -1,0 +1,52 @@
+@startuml Architecture
+title Spliit - System Architecture
+
+actor User
+
+package "Presentation Layer" {
+  [Next.js Pages] as Pages
+  [React Components] as Components
+  [Group Form] as GroupForm
+  [Statistics Page] as Stats
+}
+
+package "API Layer" {
+  [tRPC Router] as Router
+  [Group Procedures] as Groups
+  [Statistics Procedures] as StatsAPI
+}
+
+package "Business Logic Layer" {
+  [Group Management] as Management
+  [Expense Management] as Expenses
+  [Spending Calculations] as Calculations
+  [Zod Validation] as Validation
+}
+
+package "Data Access Layer" {
+  [Prisma ORM] as Prisma
+}
+
+database "PostgreSQL" as DB
+
+User --> Pages
+Pages --> Components
+Components --> GroupForm
+Components --> Stats
+
+GroupForm --> Router
+Stats --> Router
+
+Router --> Groups
+Router --> StatsAPI
+
+Groups --> Management
+Groups --> Validation
+StatsAPI --> Calculations
+StatsAPI --> Expenses
+
+Management --> Prisma
+Expenses --> Prisma
+Prisma --> DB
+
+@enduml

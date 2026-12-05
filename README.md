@@ -1,4 +1,49 @@
-# CIS 285 Final Project Starter (Spliit)
+# CIS 285 Final Project
+
+**Student:** Hamza Frljuckic
+
+**Feature:** F3 – Monthly Budget
+
+**University:** University of Michigan–Dearborn
+
+## Feature Overview
+
+The Monthly Budget feature allows groups to set an optional monthly spending limit, track current-month expenses, view their remaining budget, and receive a visual warning when spending exceeds the budget.
+
+## How to Try the Feature
+
+1. Create a GitHub Codespace on the `main` branch.
+2. Wait for the environment setup to finish.
+3. Open port 3000.
+4. Navigate to `/groups/final-demo`.
+5. Select the Stats tab to view the monthly budget.
+6. Select Settings to change or remove the budget.
+
+The demo group automatically starts with a $500 monthly budget and $600 in expenses, demonstrating the over-budget warning.
+
+To seed the demo manually, run `npm run seed:demo`.
+
+## Testing
+
+- 44 test suites passed.
+- 534 automated tests passed.
+- TypeScript and formatting checks passed.
+- Monthly budget calculations and warnings were manually verified.
+
+## Project Documentation
+
+- [Feature Plan](docs/final/feature-plan.md)
+- [Architecture Diagram](design/final/architecture.puml)
+- [Data Model Diagram](design/final/data-model.puml)
+- [Sequence Diagram](design/final/sequence.puml)
+- [AI Usage Log](AI_LOG.md)
+- [Pull Request #1](https://github.com/Hamzafrl/cis285-final-hamzafrl/pull/1)
+
+## Credits
+
+This project extends the original [Spliit](https://github.com/spliit-app/spliit) application by Sebastien Castiel and contributors, distributed under the MIT License.
+
+---# CIS 285 Final Project Starter (Spliit)
 
 This repository is the **starter template** for the CIS 285 Software Engineering Tools final project at the University of Michigan–Dearborn. It contains [Spliit](https://github.com/spliit-app/spliit) (MIT License, by Sebastien Castiel and contributors), copied from upstream commit [`f293974`](https://github.com/spliit-app/spliit/commit/f293974bb3f0da063c1ced76a4abeb48eddee1e3) (Nov 12, 2026), plus a dev container set up for GitHub Codespaces.
 
@@ -448,6 +493,39 @@ This is unrelated to the group activity log (the _Activity_ tab), which is store
 Providers live in `src/lib/analytics/providers/`. Copy `console.tsx`, then register the new one in three places: `provider-ids.ts`, `registry.ts`, and `config.ts` (to map its environment variables to options). The last two are type-checked against the first, so `npm run check-types` tells you exactly what is missing.
 
 A provider supplies a transport — where events go — and optionally a `Script` component if it needs to load an SDK.
+## CIS 285 Final Project – Feature F3: Monthly Budget
+
+### Feature Overview
+
+The Monthly Budget feature allows users to set an optional monthly spending limit for a group and monitor their spending through the Stats page.
+
+### Functionality
+
+- Set a monthly budget when creating a group.
+- Update or remove the budget through group settings.
+- Display current-month spending and remaining budget.
+- Calculate the percentage of the budget used.
+- Display a visual progress bar.
+- Show a green status when spending is within the budget.
+- Show a red warning when spending exceeds the budget.
+- Exclude previous-month expenses and reimbursements from monthly spending.
+
+### Implementation
+
+- Updated the Prisma database schema and added a migration.
+- Updated the group form, validation schema, and API.
+- Added a Monthly Budget component to the Stats page.
+- Added automated tests for budget validation, calculations, and expense filtering.
+
+### Testing Results
+
+- 44 test suites passed.
+- 534 automated tests passed.
+- TypeScript validation passed.
+- Prettier formatting passed.
+- Linting completed with 0 errors and 21 existing warnings.
+- Production build completed successfully.
+- Manual testing verified budget creation, updating, removal, spending calculations, and over-budget warnings.
 
 ## License
 

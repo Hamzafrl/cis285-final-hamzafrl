@@ -523,3 +523,41 @@ describe('getSpendingByParticipant shares', () => {
     )
   })
 })
+describe('Monthly budget spending', () => {
+  it('excludes expenses from previous months', () => {
+    const expenses = [
+      makeExpense({
+        amount: 20000,
+        expenseDate: new Date('2026-12-04T12:00:00Z'),
+      }),
+      makeExpense({
+        amount: 40000,
+        expenseDate: new Date('2026-12-04T12:00:00Z'),
+      }),
+      makeExpense({
+        amount: 10000,
+        expenseDate: new Date('2026-11-15T12:00:00Z'),
+      }),
+    ]
+
+    const monthlyExpenses = filterExpensesByDateRange(
+      expenses,
+      '2026-12-01',
+      '2026-12-31',
+    )
+
+    expect(getTotalGroupSpending(monthlyExpenses)).toBe(60000)
+  })
+
+  it('excludes reimbursements from budget spending', () => {
+    const expenses = [
+      makeExpense({ amount: 20000 }),
+      makeExpense({
+        amount: 10000,
+        isReimbursement: true,
+      }),
+    ]
+
+    expect(getTotalGroupSpending(expenses)).toBe(20000)
+  })
+})
